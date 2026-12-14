@@ -10,12 +10,12 @@ import Code from "../components/Code.astro";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.name} — {site.tagline}</title>
+    <title>{site.name} | {site.tagline}</title>
     <meta name="description" content={site.description} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <meta property="og:title" content={`${site.name} — ${site.tagline}`} />
+    <meta property="og:title" content={`${site.name} | ${site.tagline}`} />
     <meta property="og:description" content={site.description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={site.url + "/"} />
@@ -25,7 +25,7 @@ import Code from "../components/Code.astro";
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="iQube Companion widget showing 75% battery, Eco 86 km, City 73 km, charging" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${site.name} — ${site.tagline}`} />
+    <meta name="twitter:title" content={`${site.name} | ${site.tagline}`} />
     <meta name="twitter:description" content={site.description} />
     <meta name="twitter:image" content={site.url + "/og.png"} />
     <link rel="canonical" href={site.url + "/"} />
@@ -69,8 +69,8 @@ import Code from "../components/Code.astro";
           <p class="eyebrow">{site.license} licensed &middot; macOS 14+</p>
           <h1>Your scooter,<br />on your desktop.</h1>
           <p class="lede">
-            {site.name} is a native menu-bar app and widget for TVS electric scooters.
-            See how much charge you have, how far it'll take you, and when it'll be full — without reaching for your phone.
+            {site.name} is a menu-bar app and widget for TVS electric scooters. It shows your battery and range on your Mac,
+            so you don't have to open the phone app to check.
           </p>
           <div class="cta-row">
             <button class="btn btn-primary" type="button" data-open-download>
@@ -84,9 +84,7 @@ import Code from "../components/Code.astro";
 
         <div class="wrap">
           <!--
-            Hero film: a seamless 14 s loop of the product scenes (the page already has the title and download,
-            so the film's own intro and end card are cut). Two videos: 16:9 for wide screens, 9:16 for phones.
-            Only the visible one ever loads; sources are attached by script when it scrolls near the viewport.
+            16:9 video for wide screens, 9:16 for phones. The script at the bottom loads only the one in use.
           -->
           <figure class="film" data-film aria-label="iQube Companion in action: widgets and the menu-bar panel showing live battery, range and charging">
             <video class="film-video film-wide" muted playsinline loop preload="none" disablepictureinpicture
@@ -118,21 +116,21 @@ import Code from "../components/Code.astro";
       <section class="section" id="features" aria-labelledby="features-title">
         <div class="wrap">
           <p class="kicker">Features</p>
-          <h2 id="features-title">Everything the app shows.<br /><span class="muted">Right where you work.</span></h2>
+          <h2 id="features-title">What it shows</h2>
 
           <div class="bento">
             <article class="tile tile-hero">
               <div class="tile-copy">
-                <h3>Live, every five seconds.</h3>
-                <p>While your scooter is awake, readings stream in over the same live feed the official app uses. When it sleeps, the widget keeps the last known values and tells you when it last heard from it.</p>
+                <h3>Updates every 5 seconds</h3>
+                <p>While your scooter is awake, the app gets readings from the same live feed as the official app. When the scooter goes to sleep, the widget keeps the last reading and shows how old it is.</p>
               </div>
               <Shot name="widget-large" alt="Large widget showing battery, both packs, range and odometer" width={360} class="tile-shot" />
             </article>
 
             <article class="tile">
               <span class="big">1&thinsp;h 55&thinsp;min</span>
-              <h3>Time to full, to the minute.</h3>
-              <p>Straight from the scooter while it charges, plus a nudge to unplug once it's done.</p>
+              <h3>Time until full</h3>
+              <p>The scooter sends this while it charges. The widget tells you to unplug once it's done.</p>
             </article>
 
             <article class="tile">
@@ -140,8 +138,8 @@ import Code from "../components/Code.astro";
                 <div><span class="range-mode">Eco</span><span class="range-km">86<small>km</small></span></div>
                 <div><span class="range-mode">City</span><span class="range-km">73<small>km</small></span></div>
               </div>
-              <h3>How far you can go.</h3>
-              <p>An estimate for each riding mode your scooter reports, side by side.</p>
+              <h3>Range</h3>
+              <p>An estimate for each riding mode your scooter reports.</p>
             </article>
 
             <article class="tile">
@@ -149,33 +147,33 @@ import Code from "../components/Code.astro";
                 <div class="pack"><span>A</span><i style="--v:75.4%"></i><b>75.4%</b></div>
                 <div class="pack"><span>B</span><i style="--v:74.7%"></i><b>74.7%</b></div>
               </div>
-              <h3>Both packs, to the decimal.</h3>
-              <p>Overall charge plus each removable battery on its own.</p>
+              <h3>Both batteries</h3>
+              <p>The total charge, and the charge of each removable battery.</p>
             </article>
 
             <article class="tile">
               <svg class="tile-icon" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-              <h3>Private by design.</h3>
-              <p>Your session stays in the macOS Keychain. No analytics, no tracking, no servers of ours.</p>
+              <h3>Private</h3>
+              <p>Your session stays in the macOS Keychain. The app only talks to TVS and has no analytics.</p>
             </article>
             <article class="tile tile-wide">
               <div class="tile-copy">
-                <h3>One click from the clock.</h3>
-                <p>Your charge sits in the menu bar. Click it for the full picture, reconnect, or open Settings. No Dock icon, no window to manage.</p>
+                <h3>Menu bar</h3>
+                <p>Your battery level is always in the menu bar. Click it to see the rest or open Settings.</p>
               </div>
               <Shot name="menu" alt="Menu-bar panel with battery, packs and ranges" width={300} class="tile-shot" />
             </article>
 
             <article class="tile">
               <div class="sizes" aria-hidden="true"><span class="sz s"></span><span class="sz m"></span><span class="sz l"></span></div>
-              <h3>Fits your desktop.</h3>
-              <p>Three widget sizes, for the desktop or Notification Center.</p>
+              <h3>Three widget sizes</h3>
+              <p>They work on the desktop and in Notification Center.</p>
             </article>
 
             <article class="tile">
               <div class="modes" aria-hidden="true"><span class="mode-light"></span><span class="mode-dark"></span></div>
-              <h3>Light and dark.</h3>
-              <p>Built with SwiftUI and WidgetKit. Follows your Mac's appearance automatically.</p>
+              <h3>Light and dark mode</h3>
+              <p>It follows your Mac's appearance setting.</p>
             </article>
 
           </div>
@@ -186,8 +184,8 @@ import Code from "../components/Code.astro";
       <section class="section section-alt" id="setup" aria-labelledby="setup-title">
         <div class="wrap narrow">
           <p class="kicker">Setup guide</p>
-          <h2 id="setup-title">Up and running in about ten minutes.</h2>
-          <p class="section-lede">Everything you need, start to finish. You only do the phone part once every few months.</p>
+          <h2 id="setup-title">Setup takes about 10 minutes</h2>
+          <p class="section-lede">You have to redo the phone part every three months or so, when your session expires.</p>
 
           <div class="need">
             <h3>What you need</h3>
@@ -215,7 +213,8 @@ import Code from "../components/Code.astro";
                 <li>Open <strong>System Settings &rsaquo; Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to {site.name}.</li>
                 <li>Confirm with your password or Touch ID.</li>
               </ol>
-              <p>A scooter icon appears in your menu bar. There is no Dock icon — the app lives in the menu bar.</p>
+              <p>A scooter icon appears in your menu bar. The app doesn't show up in the Dock.</p>
+              <p>No TVS scooter? Click the icon, then <strong>Settings</strong>. In the Settings tab, click <strong>Try with sample data</strong>.</p>
             </li>
 
             <li class="step">
@@ -233,9 +232,8 @@ import Code from "../components/Code.astro";
             <li class="step">
               <h3>Connect your TVS session</h3>
               <p>
-                The helper script restarts TVS Connect on your phone, reads the four session values when the
-                dashboard loads, and saves them straight into {site.name}'s Keychain item — without ever showing
-                them on screen.
+                The helper script restarts TVS Connect on your phone and reads the four session values when the
+                dashboard loads. It saves them to your Keychain and doesn't show them on screen.
               </p>
               <p><a class="link-btn" href={site.sessionScript} download>Download get_token_session.sh</a></p>
               <Code cmd="chmod +x ~/Downloads/get_token_session.sh && ~/Downloads/get_token_session.sh" />
@@ -284,8 +282,8 @@ import Code from "../components/Code.astro";
               <div><dt>Parked</dt><dd>Online, ignition off, not charging.</dd></div>
               <div><dt>Ignition on</dt><dd>The scooter is switched on.</dd></div>
               <div><dt>Charging</dt><dd>Plugged in, with the time to full when the scooter reports one.</dd></div>
-              <div><dt>Fully charged</dt><dd>Done — you can unplug.</dd></div>
-              <div><dt>Asleep</dt><dd>No new reading for 30 minutes. Normal after the scooter has been parked a while; the last known values stay on screen.</dd></div>
+              <div><dt>Fully charged</dt><dd>You can unplug it.</dd></div>
+              <div><dt>Asleep</dt><dd>No new reading for 30 minutes. This is normal when the scooter has been parked for a while. The last reading stays on screen.</dd></div>
               <div><dt>Session expired</dt><dd>Run the helper script again to reconnect.</dd></div>
             </dl>
           </div>
@@ -306,7 +304,7 @@ import Code from "../components/Code.astro";
             </details>
             <details class="disclose">
               <summary>The widget shows old values</summary>
-              <div class="disclose-body"><p>Check that the scooter icon is in your menu bar. Your scooter may be asleep — it reports again when you switch it on or plug it in. Click <strong>Reconnect</strong> in the menu-bar panel to force a refresh.</p></div>
+              <div class="disclose-body"><p>Check that the scooter icon is in your menu bar. Your scooter may be asleep. It reports again when you switch it on or plug it in. Click <strong>Reconnect</strong> in the menu-bar panel to force a refresh.</p></div>
             </details>
             <details class="disclose">
               <summary>macOS asks for the Keychain password</summary>
@@ -323,14 +321,13 @@ import Code from "../components/Code.astro";
       <!-- PRIVACY -->
       <section class="section" id="privacy" aria-labelledby="privacy-title">
         <div class="wrap narrow">
-          <p class="kicker">Privacy</p>
-          <h2 id="privacy-title">Your data stays on your Mac.</h2>
+                    <h2 id="privacy-title">Privacy</h2>
           <ul class="checks">
-            <li><strong>Keychain only.</strong> Your TVS session is stored in the macOS Keychain. It is never written to a file or logged.</li>
-            <li><strong>Talks only to TVS.</strong> The app connects to <code>tvsiqubeapi.tvsmotor.com</code> and <code>p360.tvsmotor.com</code> and nothing else. No analytics, no tracking, no servers operated by this project.</li>
-            <li><strong>Sandboxed widget.</strong> The widget has no network access. It can only read the latest reading saved by the app.</li>
-            <li><strong>No location.</strong> Location data received from TVS is never stored or shown.</li>
-            <li><strong>Open source.</strong> The code is {site.license} licensed, so you can check all of this yourself.</li>
+            <li>Your TVS session is stored in the macOS Keychain. It is never written to a file or logged.</li>
+            <li>The app only connects to <code>tvsiqubeapi.tvsmotor.com</code> and <code>p360.tvsmotor.com</code>. It has no analytics, and I don't run a server for it.</li>
+            <li>The widget has no network access. It can only read the latest reading saved by the app.</li>
+            <li>TVS also sends the scooter's location. The app never stores or shows it.</li>
+            <li>The code is {site.license} licensed and <a href={site.repo} rel="noopener">on GitHub</a>, so you can check all of this yourself.</li>
           </ul>
         </div>
       </section>
@@ -345,15 +342,15 @@ import Code from "../components/Code.astro";
             </div>
             <p class="disclaimer-lead">Please read this before downloading or using {site.name}.</p>
             <ol class="disclaimer-list">
-              <li><strong>Unofficial and independent.</strong> {site.name} is an independent hobby project. It is not affiliated with, endorsed by, sponsored by, or supported by TVS Motor Company or any of its subsidiaries.</li>
-              <li><strong>Trademarks.</strong> "TVS", "TVS Connect", "iQube" and "Orbiter" are trademarks of TVS Motor Company. They are used here only to describe which vehicles the app works with.</li>
-              <li><strong>Undocumented services.</strong> The app relies on the same online services as the official TVS Connect app. These are not public, and TVS may change, restrict or shut them off at any time, which could stop the app from working without notice.</li>
-              <li><strong>Your own account and vehicle only.</strong> Use the app only with your own TVS account and a vehicle registered to you. Do not use it to access anyone else's account, vehicle or data.</li>
-              <li><strong>Terms of service.</strong> Using third-party software with your TVS account may be against TVS Connect's terms of use. You are responsible for reviewing those terms and for any consequences, including restriction of your account.</li>
-              <li><strong>Information may be wrong or out of date.</strong> Battery, range and charging figures come from your scooter and TVS's servers and may be delayed, estimated or inaccurate. Do not rely on them for safety-critical decisions or trip planning.</li>
-              <li><strong>Never use it while riding.</strong> Do not look at or operate the app, your phone or your Mac while riding.</li>
-              <li><strong>Protect your session.</strong> The session values give access to your scooter's data, including its location. Never share them, post them online, or include them in screenshots or bug reports.</li>
-              <li><strong>No warranty.</strong> The software is provided "as is", without warranty of any kind, under the {site.license} License. The author is not liable for any claim, damages or other liability arising from its use, including damage to your vehicle, account or devices.</li>
+              <li>{site.name} is an independent hobby project. It is not affiliated with, endorsed by, sponsored by, or supported by TVS Motor Company or any of its subsidiaries.</li>
+              <li>"TVS", "TVS Connect", "iQube" and "Orbiter" are trademarks of TVS Motor Company. They are used here only to describe which vehicles the app works with.</li>
+              <li>The app relies on the same online services as the official TVS Connect app. These are not public, and TVS may change, restrict or shut them off at any time, which could stop the app from working without notice.</li>
+              <li>Use the app only with your own TVS account and a vehicle registered to you. Do not use it to access anyone else's account, vehicle or data.</li>
+              <li>Using third-party software with your TVS account may be against TVS Connect's terms of use. You are responsible for reviewing those terms and for any consequences, including restriction of your account.</li>
+              <li>Battery, range and charging figures come from your scooter and TVS's servers and may be delayed, estimated or inaccurate. Do not rely on them for safety-critical decisions or trip planning.</li>
+              <li>Do not look at or operate the app, your phone or your Mac while riding.</li>
+              <li>The session values give access to your scooter's data, including its location. Never share them, post them online, or include them in screenshots or bug reports.</li>
+              <li>The software is provided "as is", without warranty of any kind, under the {site.license} License. The author is not liable for any claim, damages or other liability arising from its use, including damage to your vehicle, account or devices.</li>
             </ol>
             <p class="disclaimer-foot">By downloading or using {site.name}, you confirm that you have read and accept this disclaimer.</p>
           </div>
@@ -472,11 +469,7 @@ import Code from "../components/Code.astro";
         })
       );
 
-      // Hero film -----------------------------------------------------------
-      // - Only the video that matches the current layout (16:9 or 9:16) is ever loaded.
-      // - Sources are attached when the film nears the viewport; the browser picks AV1 → HEVC → H.264.
-      // - Playback starts on the poster frame (data-start), so there's no flash when it kicks in.
-      // - Pauses when scrolled away or the tab is hidden; no autoplay with "Reduce motion".
+      // Hero film: data-start matches the poster frame, so it does not flash when it starts.
       const film = document.querySelector<HTMLElement>("[data-film]");
       if (film) {
         const toggle = film.querySelector<HTMLButtonElement>("[data-film-toggle]")!;
@@ -512,8 +505,7 @@ import Code from "../components/Code.astro";
           if (shouldPlay) {
             attach(v);
             v.play().catch((err: DOMException) => {
-              // AbortError just means a pause() interrupted play() (scrolling, tab switch): harmless.
-              // NotAllowedError means the browser blocked autoplay: keep the poster and offer the button.
+              // the browser blocked autoplay, so show the play button
               if (err?.name === "NotAllowedError") { userPaused = true; sync(); }
             });
           } else {
@@ -531,12 +523,12 @@ import Code from "../components/Code.astro";
 
         toggle.addEventListener("click", () => { userPaused = !userPaused; render(); });
 
-        // 1) Start fetching a little before the film reaches the screen, so playback is instant.
+        // start loading a bit before it scrolls into view
         new IntersectionObserver(
           (entries) => { if (entries.some((e) => e.isIntersecting) && !userPaused) attach(current()); },
           { rootMargin: "300px 0px" }
         ).observe(film);
-        // 2) Play only while at least a quarter of it is actually visible.
+        // play only when a quarter of it is visible
         new IntersectionObserver(
           (entries) => { inView = entries[entries.length - 1].intersectionRatio >= 0.25; render(); },
           { threshold: [0, 0.25] }

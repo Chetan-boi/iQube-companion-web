@@ -1,8 +1,7 @@
-# iQube Companion — website
+# iQube Companion website
 
 The landing page for [iQube Companion](https://github.com/Chetan-boi/iQube-companion), a macOS menu-bar
-app and widget for TVS electric scooters. A static Astro site: one page, no JavaScript framework, a few
-lines of script for the download dialog and the copy buttons.
+app and widget for TVS electric scooters. It is a one-page static Astro site.
 
 ## Commands
 
