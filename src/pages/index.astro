@@ -184,18 +184,15 @@ import Code from "../components/Code.astro";
       <section class="section section-alt" id="setup" aria-labelledby="setup-title">
         <div class="wrap narrow">
           <p class="kicker">Setup guide</p>
-          <h2 id="setup-title">Setup takes about 10 minutes</h2>
-          <p class="section-lede">You have to redo the phone part every three months or so, when your session expires.</p>
+          <h2 id="setup-title">Setup takes about 5 minutes</h2>
+          <p class="section-lede">You log in with your phone number and a code TVS texts you. When your session expires, you log in again the same way.</p>
 
           <div class="need">
             <h3>What you need</h3>
             <ul>
               <li>A Mac running {site.minMacOS}</li>
-              <li>An Android phone with the TVS Connect app, signed in to the account your scooter is registered to</li>
-              <li>A USB cable for the phone</li>
-              <li><a href="https://brew.sh" rel="noopener">Homebrew</a> on your Mac, to install Android's <code>adb</code> tool</li>
+              <li>The phone number your TVS scooter is registered to, to get the login code by SMS</li>
             </ul>
-            <p class="fine">The session can only be read from the Android version of TVS Connect. The iPhone app cannot be used for this step.</p>
           </div>
 
           <ol class="steps">
@@ -218,41 +215,46 @@ import Code from "../components/Code.astro";
             </li>
 
             <li class="step">
-              <h3>Prepare your phone</h3>
+              <h3>Log in with your phone number</h3>
               <ol class="sub">
-                <li>On the phone, open <strong>Settings &rsaquo; About phone</strong> and tap <strong>Build number</strong> seven times to turn on Developer options.</li>
-                <li>Open <strong>Settings &rsaquo; System &rsaquo; Developer options</strong> and turn on <strong>USB debugging</strong>.</li>
-                <li>Connect the phone to your Mac and tap <strong>Allow</strong> when it asks to trust this computer.</li>
+                <li>Click the scooter icon in the menu bar, then <strong>Settings</strong>.</li>
+                <li>Under <strong>Log in with OTP</strong>, type your 10-digit phone number (without +91) and click <strong>Send OTP</strong>.</li>
+                <li>TVS texts you a 6-digit code. Type it into the <strong>OTP</strong> field and click <strong>Log in</strong>.</li>
               </ol>
-              <p>Install <code>adb</code> on your Mac and check the phone is listed as <code>device</code>:</p>
-              <Code cmd="brew install android-platform-tools" />
-              <Code cmd="adb devices" />
-            </li>
-
-            <li class="step">
-              <h3>Connect your TVS session</h3>
-              <p>
-                The helper script restarts TVS Connect on your phone and reads the four session values when the
-                dashboard loads. It saves them to your Keychain and doesn't show them on screen.
-              </p>
-              <p><a class="link-btn" href={site.sessionScript} download>Download get_token_session.sh</a></p>
-              <Code cmd="chmod +x ~/Downloads/get_token_session.sh && ~/Downloads/get_token_session.sh" />
-              <p>Keep the phone <strong>unlocked</strong> until the TVS Connect dashboard shows your battery level. Your charge appears in the menu bar a few seconds later.</p>
+              <p>Your battery level appears in the menu bar a few seconds later. The session is saved in your Keychain.</p>
 
               <details class="disclose">
-                <summary>Prefer to do it by hand?</summary>
+                <summary>Other way: read the session from your Android phone</summary>
                 <div class="disclose-body">
-                  <p>Capture the log while the TVS Connect dashboard loads (force-close the app first, then open it):</p>
-                  <Code cmd="adb logcat -c" />
-                  <Code cmd="adb logcat -d > ~/tvs-session.log" />
-                  <p>Then pull out each value:</p>
-                  <Code label="AccessToken" cmd="grep -m1 -oE 'AccessToken: eyJ[A-Za-z0-9._-]+' ~/tvs-session.log" />
-                  <Code label="RefreshToken" cmd="grep -m1 -oE 'RefreshToken: eyJ[A-Za-z0-9._-]+' ~/tvs-session.log" />
-                  <Code label="userid" cmd="grep -oE 'evUserId: [0-9]+' ~/tvs-session.log | tail -1" />
-                  <Code label="userVehicleid" cmd="grep -oE 'fetchingDataFor[^:]*: [0-9]+' ~/tvs-session.log | tail -1 | awk '{print $NF}'" />
-                  <p>Paste each value, without its label, into <strong>menu-bar icon &rsaquo; Settings &rsaquo; TVS session</strong> and click <strong>Save session</strong>. Then delete the log:</p>
-                  <Code cmd="rm ~/tvs-session.log && adb logcat -c" />
-                  <p class="fine">Use the <code>evUserId</code> number for userid. The log also has other UserId lines with different numbers.</p>
+                  <p>If the OTP doesn't arrive, you can read the session from the TVS Connect app on an Android phone over USB. You need a USB cable and <a href="https://brew.sh" rel="noopener">Homebrew</a>. The iPhone app can't be used for this.</p>
+                  <ol class="sub">
+                    <li>On the phone, open <strong>Settings &rsaquo; About phone</strong> and tap <strong>Build number</strong> seven times to turn on Developer options.</li>
+                    <li>Open <strong>Settings &rsaquo; System &rsaquo; Developer options</strong> and turn on <strong>USB debugging</strong>.</li>
+                    <li>Connect the phone to your Mac and tap <strong>Allow</strong> when it asks to trust this computer.</li>
+                  </ol>
+                  <p>Install <code>adb</code> on your Mac and check the phone is listed as <code>device</code>:</p>
+                  <Code cmd="brew install android-platform-tools" />
+                  <Code cmd="adb devices" />
+                  <p>Then run the helper script. It restarts TVS Connect on your phone, reads the four session values when the dashboard loads, and saves them to your Keychain without showing them on screen.</p>
+                  <p><a class="link-btn" href={site.sessionScript} download>Download get_token_session.sh</a></p>
+                  <Code cmd="chmod +x ~/Downloads/get_token_session.sh && ~/Downloads/get_token_session.sh" />
+                  <p>Keep the phone <strong>unlocked</strong> until the TVS Connect dashboard shows your battery level. You can turn off USB debugging afterwards.</p>
+                  <details class="disclose">
+                    <summary>Prefer to do it by hand?</summary>
+                    <div class="disclose-body">
+                      <p>Capture the log while the TVS Connect dashboard loads (force-close the app first, then open it):</p>
+                      <Code cmd="adb logcat -c" />
+                      <Code cmd="adb logcat -d > ~/tvs-session.log" />
+                      <p>Then pull out each value:</p>
+                      <Code label="AccessToken" cmd="grep -m1 -oE 'AccessToken: eyJ[A-Za-z0-9._-]+' ~/tvs-session.log" />
+                      <Code label="RefreshToken" cmd="grep -m1 -oE 'RefreshToken: eyJ[A-Za-z0-9._-]+' ~/tvs-session.log" />
+                      <Code label="userid" cmd="grep -oE 'evUserId: [0-9]+' ~/tvs-session.log | tail -1" />
+                      <Code label="userVehicleid" cmd="grep -oE 'fetchingDataFor[^:]*: [0-9]+' ~/tvs-session.log | tail -1 | awk '{print $NF}'" />
+                      <p>Paste each value, without its label, into <strong>menu-bar icon &rsaquo; Settings &rsaquo; TVS session</strong> and click <strong>Save session</strong>. Then delete the log:</p>
+                      <Code cmd="rm ~/tvs-session.log && adb logcat -c" />
+                      <p class="fine">Use the <code>evUserId</code> number for userid. The log also has other UserId lines with different numbers.</p>
+                    </div>
+                  </details>
                 </div>
               </details>
             </li>
@@ -270,9 +272,9 @@ import Code from "../components/Code.astro";
               <h3>Keep it updating</h3>
               <p>
                 The widget refreshes from the menu-bar app, so keep it running. In <strong>Settings</strong>,
-                turn on <strong>Launch at login</strong>. You can turn off USB debugging on your phone now.
+                turn on <strong>Launch at login</strong>.
               </p>
-              <p>Sessions last about three months. When the widget says <strong>Session expired</strong>, run the helper script again.</p>
+              <p>When the widget says <strong>Session expired</strong>, log in with your phone number again.</p>
             </li>
           </ol>
 
@@ -284,12 +286,20 @@ import Code from "../components/Code.astro";
               <div><dt>Charging</dt><dd>Plugged in, with the time to full when the scooter reports one.</dd></div>
               <div><dt>Fully charged</dt><dd>You can unplug it.</dd></div>
               <div><dt>Asleep</dt><dd>No new reading for 30 minutes. This is normal when the scooter has been parked for a while. The last reading stays on screen.</dd></div>
-              <div><dt>Session expired</dt><dd>Run the helper script again to reconnect.</dd></div>
+              <div><dt>Session expired</dt><dd>Log in with your phone number again in Settings.</dd></div>
             </dl>
           </div>
 
           <h3 class="faq-title">Troubleshooting</h3>
           <div class="faq">
+            <details class="disclose">
+              <summary>The OTP doesn't arrive</summary>
+              <div class="disclose-body"><p>Check that it's the number your scooter is registered to with TVS, and type it without +91. Wait a minute and click <strong>Send OTP</strong> again. If it still doesn't come, use the Android phone way in step 3.</p></div>
+            </details>
+            <details class="disclose">
+              <summary>It says "Wrong OTP"</summary>
+              <div class="disclose-body"><p>Check the code and type it again. If you clicked Send OTP more than once, use the newest code.</p></div>
+            </details>
             <details class="disclose">
               <summary>macOS says the app can't be opened or is damaged</summary>
               <div class="disclose-body"><p>Use <strong>System Settings &rsaquo; Privacy &amp; Security &rsaquo; Open Anyway</strong>, as in step 2. If you downloaded with a browser that marks files as damaged, you can also clear the quarantine flag:</p><Code cmd="xattr -dr com.apple.quarantine '/Applications/iQube Companion.app'" /></div>
