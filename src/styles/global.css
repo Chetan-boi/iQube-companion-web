@@ -286,6 +286,14 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.025em; line-height: 1.08; font-weight
   background: var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;
 }
 
+/* ---------- Why I made it ---------- */
+.why-section { padding-top: 0; }
+.why { display: grid; grid-template-columns: 340px 1fr; align-items: center; gap: 80px; }
+.zine { display: block; transform: rotate(-3deg); border-radius: 6px; box-shadow: 0 18px 44px rgba(0,0,0,.28); transition: transform .2s ease; }
+.zine:hover { transform: rotate(-1deg) scale(1.02); }
+.zine img { width: 100%; border-radius: inherit; }
+.why-copy p { margin: 20px 0 0; max-width: 580px; font-size: 18px; color: var(--text-2); }
+
 /* ---------- Disclaimer ---------- */
 .disclaimer-section { padding-top: 0; }
 .disclaimer {
@@ -355,6 +363,8 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.025em; line-height: 1.08; font-weight
   .tile, .tile-hero, .tile-wide { grid-column: span 1; min-height: 220px; }
   .tile-wide { flex-direction: column; align-items: flex-start; }
   .tile-wide .tile-shot { margin: 8px auto -40px; }
+  .why { grid-template-columns: 1fr; gap: 56px; }
+  .zine { width: min(260px, 76%); margin: 0 auto; }
   .step { padding-left: 54px; }
   .step::before { width: 34px; height: 34px; font-size: 14px; }
   .step:not(:last-child)::after { left: 16.5px; top: 40px; }
@@ -366,6 +376,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.025em; line-height: 1.08; font-weight
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
+  .zine { transition: none; }
 }
 
 /* Tailwind's preflight removes list markers; restore them where numbering matters. */
